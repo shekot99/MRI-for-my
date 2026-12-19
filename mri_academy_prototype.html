@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c29">
+<title>MRI Academy</title>
+<style>
+:root{color-scheme:dark;--bg:#101c29;--panel:#1a2b3a;--panel2:#20384a;--text:#f4f8fb;--muted:#a7bdcd;--blue:#76cbea;--green:#75d9b3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{max-width:760px;margin:auto;padding:20px 16px 100px}.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}.logo{width:44px;height:44px;border-radius:13px;background:#1d4560;display:grid;place-items:center;color:var(--blue);font-size:23px}.brand{font-weight:800;letter-spacing:.08em}.tag{font-size:10px;color:#8ca9bd;letter-spacing:.12em}.pill{margin-left:auto;border:1px solid #39745f;color:var(--green);padding:4px 9px;border-radius:30px;font-size:12px}
+.hero{background:linear-gradient(135deg,#18364c,#1c293a);border-radius:20px;padding:22px;margin-bottom:22px}.eyebrow{font-size:11px;color:var(--blue);font-weight:700;letter-spacing:.1em}.hero h1{font-size:30px;line-height:1.12;margin:10px 0}.hero p{color:#c2d6e3;margin:0 0 18px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--green);color:#10251f;font-weight:700}button.secondary{background:var(--panel2);color:var(--text);border:1px solid #385366}button.active{outline:2px solid var(--green)}
+h2{font-size:18px;margin:22px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile,.panel{background:var(--panel);border:1px solid #2a4051;border-radius:15px;padding:16px}.tile{cursor:pointer;text-align:left;color:var(--text);min-height:130px}.tile .ico{font-size:25px;color:var(--blue)}.tile strong{display:block;margin:7px 0 4px}.muted{color:var(--muted);font-size:13px}.tile small{color:var(--blue)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#142332;border-top:1px solid #304658;display:flex;justify-content:center;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}.nav button{background:transparent;color:#91a8b9;border-radius:8px;padding:7px 9px;font-size:11px;flex:1;max-width:145px}.nav button.active{color:var(--green);background:#203b4b}
+.view{display:none}.view.show{display:block}.row{display:flex;align-items:center;gap:10px}.row .spacer{flex:1}.lesson{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#22394b;color:var(--text);margin:7px 0;font-weight:500}.num{background:#31536a;border-radius:8px;padding:3px 8px;color:#bde8f8}.lesson-detail{display:none;color:var(--muted);font-size:14px;padding:4px 10px 12px}.lesson-detail.open{display:block}
+input[type=range]{width:100%;accent-color:var(--green)}.value{font-weight:700;color:var(--blue)}.labbox{background:#1a2b3a;border-radius:15px;padding:16px;margin:12px 0}.note{font-size:12px;color:#91a8b9;margin-top:12px}.bar{height:8px;border-radius:8px;background:#304657;overflow:hidden}.bar span{display:block;height:100%;width:0;background:var(--green)}
+@media(min-width:600px){.app{padding-top:30px}.hero h1{font-size:38px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div class="logo">⌁</div><div><div class="brand">MRI ACADEMY</div><div class="tag">LEARN · EXPLORE · UNDERSTAND</div></div><span class="pill">v0.1</span></header>
+<section id="home" class="view show">
+ <div class="hero"><div class="eyebrow">ТВОЯ ПЕРСОНАЛЬНАЯ АКАДЕМИЯ</div><h1>МРТ становится понятным</h1><p>Изучай физику, исследуй изображения и экспериментируй.</p><button onclick="show('courses')">Начать обучение →</button></div>
+ <h2>Учебная программа</h2><div class="grid" id="homeTiles"></div>
+ <h2>Твоя лаборатория</h2><div class="panel"><p class="muted">Экспериментируй с TR и TE и наблюдай, как параметры влияют на контраст.</p><button class="secondary" onclick="show('lab')">Открыть лабораторию</button></div>
+</section>
+<section id="courses" class="view">
+ <div class="row"><button class="secondary" onclick="show('home')">← Главная</button><span class="spacer"></span><span class="muted">Учебные модули</span></div>
+ <h2>Выбери направление</h2><div class="grid" id="courseTiles"></div><div class="panel" id="lessonPanel"><h2 id="moduleTitle">Физика МРТ</h2><p class="muted" id="moduleDesc"></p><div id="lessons"></div></div>
+</section>
+<section id="lab" class="view">
+ <h2>МРТ-лаборатория</h2><p class="muted">Упрощённая учебная модель влияния параметров на взвешенность изображения.</p>
+ <div class="labbox"><div class="row"><strong>TR</strong><span class="spacer"></span><span class="value" id="trVal">500 мс</span></div><input id="tr" type="range" min="100" max="3000" step="50" value="500"><div class="row"><strong>TE</strong><span class="spacer"></span><span class="value" id="teVal">20 мс</span></div><input id="te" type="range" min="10" max="200" step="5" value="20"><hr style="border-color:#304657"><div class="row"><strong>Условная взвешенность</strong><span class="spacer"></span><span class="value" id="weight">T1</span></div><div class="bar"><span id="bar"></span></div><p id="explain" class="muted"></p></div>
+ <p class="note">Важно: это демонстрационная модель, а не расчёт реального МР-сигнала. На практике контраст зависит от последовательности, параметров тканей и множества дополнительных факторов.</p>
+</section>
+<section id="progress" class="view"><h2>Мой прогресс</h2><div class="panel"><h1>0%</h1><p class="muted">Прогресс пока не сохраняется между устройствами. Отмечай изученные темы в своей учебной записи.</p></div></section>
+<section id="profile" class="view"><h2>Профиль</h2><div class="panel"><strong>Личная версия MRI Academy</strong><p class="muted">На первом этапе проект предназначен для самостоятельного обучения. Позже его можно расширить для других пользователей.</p></div></section>
+</main>
+<nav class="nav">
+<button class="active" data-page="home" onclick="show('home')">⌂<br>Главная</button>
+<button data-page="courses" onclick="show('courses')">▤<br>Курсы</button>
+<button data-page="lab" onclick="show('lab')">⚗<br>Лаборатория</button>
+<button data-page="progress" onclick="show('progress')">▥<br>Прогресс</button>
+<button data-page="profile" onclick="show('profile')">♙<br>Профиль</button>
+</nav>
+<script>
+const modules=[
+{id:'physics',icon:'⚛',name:'Физика МРТ',desc:'От устройства томографа до формирования сигнала',lessons:['Устройство МР-томографа','Протон водорода и спин','Магнитное поле B₀','Ларморова прецессия','Резонанс и RF-импульс','Продольная релаксация T1','Поперечная релаксация T2','Формирование МР-сигнала']},
+{id:'modes',icon:'▥',name:'Режимы МРТ',desc:'Контрасты и импульсные последовательности',lessons:['T1-weighted','T2-weighted','PD','STIR','FLAIR','DWI и ADC','GRE и SWI']},
+{id:'anatomy',icon:'◉',name:'Анатомия',desc:'Нормальная анатомия на МР-изображениях',lessons:['Головной мозг','Позвоночник','Коленный сустав','Тазобедренный сустав','Органы брюшной полости']},
+{id:'practice',icon:'▣',name:'Практика',desc:'Закрепление знаний на изображениях',lessons:['Определение последовательностей','Анализ интенсивности сигнала','Поиск анатомических структур','Клинические случаи']}
+];
+let selected='physics';
+function tile(m){return `<button class="tile" onclick="selectModule('${m.id}');show('courses')"><span class="ico">${m.icon}</span><strong>${m.name}</strong><span class="muted">${m.desc}</span><br><small>Открыть →</small></button>`}
+document.getElementById('homeTiles').innerHTML=modules.map(tile).join('');
+document.getElementById('courseTiles').innerHTML=modules.map(m=>`<button class="tile" onclick="selectModule('${m.id}')"><span class="ico">${m.icon}</span><strong>${m.name}</strong><span class="muted">${m.lessons.length} тем</span></button>`).join('');
+function selectModule(id){selected=id;const m=modules.find(x=>x.id===id);document.getElementById('moduleTitle').textContent=m.name;document.getElementById('moduleDesc').textContent=m.desc;document.getElementById('lessons').innerHTML=m.lessons.map((l,i)=>`<button class="lesson" onclick="this.nextElementSibling.classList.toggle('open')"><span class="num">${i+1}</span>${l}<span class="spacer"></span>⌄</button><div class="lesson-detail">Здесь будет полноценный урок: точное объяснение, иллюстрации, интерактивная модель и проверка знаний. Материал этого урока ещё предстоит разработать.</div>`).join('')}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('show',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='courses'&&!document.getElementById('moduleTitle').textContent)selectModule('physics');window.scrollTo(0,0)}
+selectModule('physics');
+function updateLab(){const tr=+document.getElementById('tr').value,te=+document.getElementById('te').value;document.getElementById('trVal').textContent=tr+' мс';document.getElementById('teVal').textContent=te+' мс';let t1=tr<800&&te<35;document.getElementById('weight').textContent=t1?'T1-подобная':'T2-влияние заметнее';document.getElementById('bar').style.width=Math.min(100,Math.round((te/200)*65+(tr/3000)*35))+'%';document.getElementById('explain').textContent=t1?'Короткие TR и TE обычно способствуют T1-взвешенности.':'Увеличение TE усиливает вклад T2-релаксации; увеличение TR обычно ослабляет T1-взвешенность.'}
+document.getElementById('tr').addEventListener('input',updateLab);document.getElementById('te').addEventListener('input',updateLab);updateLab();
+</script>
+</body></html>
